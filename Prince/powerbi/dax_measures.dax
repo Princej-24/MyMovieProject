@@ -1,0 +1,92 @@
+// ==============================================================================
+// DAX MEASURES SPECIFICATION: CINEMA INTELLIGENCE
+// Project: Movie Ratings and Box-Office Analysis (Project No. 22)
+// Developer: Prince | ABES Engineering College | B.Tech CSE
+// ==============================================================================
+
+// ------------------------------------------------------------------------------
+// 1. MACRO VOLUME & FINANCIAL MEASURES
+// ------------------------------------------------------------------------------
+
+Total Movies = 
+COUNTROWS('fact_movie_performance')
+
+Total Budget = 
+SUM('fact_movie_performance'[budget])
+
+Total Worldwide Revenue = 
+SUM('fact_movie_performance'[worldwide_revenue])
+
+Total Domestic Revenue = 
+SUM('fact_movie_performance'[domestic_revenue])
+
+Total International Revenue = 
+SUM('fact_movie_performance'[international_revenue])
+
+Total Simplified Profit = 
+SUM('fact_movie_performance'[profit])
+
+// ------------------------------------------------------------------------------
+// 2. AVERAGES & PERFORMANCE RATIOS
+// ------------------------------------------------------------------------------
+
+Average IMDb Rating = 
+AVERAGE('fact_movie_performance'[imdb_rating])
+
+Average Budget = 
+AVERAGE('fact_movie_performance'[budget])
+
+Average Worldwide Revenue = 
+AVERAGE('fact_movie_performance'[worldwide_revenue])
+
+// Safe ROI calculation with zero/blank defense
+Average ROI Percentage = 
+AVERAGE('fact_movie_performance'[roi_percentage])
+
+Portfolio ROI = 
+DIVIDE(
+    [Total Simplified Profit],
+    [Total Budget],
+    BLANK()
+) * 100
+
+Domestic Revenue Share Pct = 
+DIVIDE(
+    [Total Domestic Revenue],
+    [Total Worldwide Revenue],
+    0
+) * 100
+
+International Revenue Share Pct = 
+DIVIDE(
+    [Total International Revenue],
+    [Total Worldwide Revenue],
+    0
+) * 100
+
+Profit Margin Pct = 
+DIVIDE(
+    [Total Simplified Profit],
+    [Total Worldwide Revenue],
+    0
+) * 100
+
+// ------------------------------------------------------------------------------
+// 3. RANKINGS & LEADERBOARD MEASURES
+// ------------------------------------------------------------------------------
+
+Highest Grossing Movie = 
+CALCULATE(
+    FIRSTNONBLANK('dim_movie'[movie_title], 1),
+    TOPN(1, ALL('dim_movie'), [Total Worldwide Revenue], DESC)
+)
+
+Highest Rated Movie = 
+CALCULATE(
+    FIRSTNONBLANK('dim_movie'[movie_title], 1),
+    FILTER(
+        ALL('fact_movie_performance'),
+        'fact_movie_performance'[vote_count] >= 1000
+    ),
+    TOPN(1, ALL('dim_movie'), [Average IMDb Rating], DESC)
+)

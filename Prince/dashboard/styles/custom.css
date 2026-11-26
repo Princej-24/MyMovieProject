@@ -1,0 +1,79 @@
+/* Custom CSS for Cinema Intelligence */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+html, body, [class*="css"] {
+    font-family: 'Inter', sans-serif;
+}
+
+.main-header {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    color: white;
+    padding: 1.5rem 2rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.main-header h1 {
+    margin: 0;
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.main-header p {
+    margin: 0.4rem 0 0 0;
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+.kpi-card {
+    background: white;
+    border-radius: 10px;
+    padding: 1.2rem;
+    border-left: 5px solid #2a5298;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    margin-bottom: 1rem;
+}
+
+.kpi-title {
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    color: #6c757d;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.kpi-value {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-top: 0.3rem;
+}
+
+.kpi-sub {
+    font-size: 0.78rem;
+    color: #28a745;
+    margin-top: 0.2rem;
+    font-weight: 500;
+}
+
+.insight-box {
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+}
+
+.badge-tag {
+    display: inline-block;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background-color: #e3f2fd;
+    color: #1976d2;
+    margin-right: 0.3rem;
+}
